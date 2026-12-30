@@ -1,0 +1,38 @@
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+
+class Solution:
+    def kthSmallest(self, root: Optional[TreeNode], k: int) -> int:
+        #inorder traversal gives sorted order of the BST
+        # inorder = []
+        # def dfs(root):
+        #     if not root: return
+
+        #     dfs(root.left)
+        #     inorder.append(root.val)
+        #     dfs(root.right)
+        # dfs(root)
+        # return inorder[k-1]
+
+
+        #alternate O(1) space
+        self.result = 0
+        self.count = 0
+
+        def dfs(root):
+            if not root or self.count>=k:
+                return
+            
+            dfs(root.left)
+
+            self.count+=1
+            if self.count==k:
+                self.result = root.val
+            
+            dfs(root.right)
+        dfs(root)
+        return self.result
